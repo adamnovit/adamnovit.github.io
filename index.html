@@ -106,6 +106,7 @@ nav ul a:hover{opacity:1}
 
 /* text card */
 .textcard{cursor:default;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#121212;border:1px solid #222}
+.textcard.wide{aspect-ratio:auto;min-height:clamp(220px,26vw,360px)}
 .textcard h4{font-weight:900;font-size:clamp(22px,3vw,40px);line-height:1;letter-spacing:-.01em;text-transform:uppercase}
 .textcard a{margin-top:18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;border-bottom:1px solid var(--accent);padding-bottom:3px}
 .textcard a:hover{color:var(--accent)}
@@ -249,7 +250,8 @@ const BLOCKS = [
   {side:"right", w:["uniqlo","jaqs"],  v:"royale"},
   {side:"left",  w:["sroja1","robby"], v:"baby"},
   {side:"right", w:["bpdlh","sroja2"], v:"ciao"},
-  {side:"left2", w:["ara","TEXT"],     v:["jamu","openlot"]},
+  /* Disimpan dulu (data project tetap ada di atas), tinggal aktifkan lagi:
+  {side:"left2", w:["ara","TEXT"],     v:["jamu","openlot"]}, */
 ];
 
 const TEXT_CARD = {headline:"Let's make something that matters.", cta:"Let's talk →"};
@@ -292,11 +294,12 @@ function textCardHTML(){
   return `<div class="card w textcard"><h4>${esc(TEXT_CARD.headline)}</h4><a href="mailto:${esc(EMAIL)}">${esc(TEXT_CARD.cta)}</a></div>`;
 }
 
+const usesText = BLOCKS.some(b => b.w.includes("TEXT"));
 document.getElementById("blocks").innerHTML = BLOCKS.map(b =>
   `<div class="block ${b.side}">
      ${[].concat(b.v).map(k => cardHTML(P[k],"v",true)).join("")}
      ${b.w.map(k => k==="TEXT" ? textCardHTML() : cardHTML(P[k],"w",false)).join("")}
-   </div>`).join("");
+   </div>`).join("") + (usesText ? "" : `<div class="card textcard wide">${textCardHTML().replace(/^<div class="card w textcard">|<\/div>$/g,"")}</div>`);
 document.getElementById("moreGrid").innerHTML = MORE.map(p => cardHTML(p,"",false)).join("");
 
 const mq = MARQUEE.map(m=>`<span>${esc(m)}</span>`).join("");
