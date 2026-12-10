@@ -80,6 +80,12 @@ nav ul a:hover{opacity:1}
 .block.right .v{grid-column:2;grid-row:1 / 3}
 .block.left .w{grid-column:2}
 .block.left .v{grid-column:1;grid-row:1 / 3}
+/* left2 = 2 video vertikal berdampingan di kiri, 2 horizontal ditumpuk di kanan */
+.block.left2{grid-template-columns:1fr 1fr 1.58fr}
+.block.left2 .v{grid-row:1 / 3}
+.block.left2 .v:nth-child(1){grid-column:1}
+.block.left2 .v:nth-child(2){grid-column:2}
+.block.left2 .w{grid-column:3}
 .w{aspect-ratio:16/9}
 
 /* ---------- CARD ---------- */
@@ -130,7 +136,7 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
 /* ---------- MOBILE ---------- */
 @media (max-width:760px){
   nav ul{gap:14px}
-  .block,.block.left{grid-template-columns:1fr}
+  .block,.block.left,.block.left2{grid-template-columns:1fr}
   .block .w,.block .v{grid-column:1 !important;grid-row:auto !important}
   .v{aspect-ratio:9/16;width:min(100%,420px);justify-self:center}
   .more{grid-template-columns:1fr}
@@ -233,6 +239,7 @@ const P = {
   sroja2:  {title:"Scarf dan Identitas", client:"Sroja", role:"Director · Brand Documentary", year:"", youtube:"", preview:"", poster:""},
   jamu:    {title:"Jejamuan", client:"The Wonderful of Jamu", role:"Director", year:"", youtube:"", preview:"", poster:""},
   openlot: {title:"Open Lot 2", client:"Taste Drive", role:"Creative Director · Event Film", year:"", youtube:"", preview:"", poster:""},
+  ciao:    {title:"Brand Content", client:"Ciao Gio Pizzeria", role:"Director · Creative Director", year:"", youtube:"", preview:"", poster:""},
   ara:     {title:"Ara & Bung", client:"AI Animated Proof of Concept", role:"Director", year:"", youtube:"", preview:"", poster:""},
 };
 
@@ -241,8 +248,8 @@ const P = {
 const BLOCKS = [
   {side:"right", w:["uniqlo","jaqs"],  v:"royale"},
   {side:"left",  w:["sroja1","robby"], v:"baby"},
-  {side:"right", w:["bpdlh","sroja2"], v:"jamu"},
-  {side:"left",  w:["ara","TEXT"],     v:"openlot"},
+  {side:"right", w:["bpdlh","sroja2"], v:"ciao"},
+  {side:"left2", w:["ara","TEXT"],     v:["jamu","openlot"]},
 ];
 
 const TEXT_CARD = {headline:"Let's make something that matters.", cta:"Let's talk →"};
@@ -287,8 +294,8 @@ function textCardHTML(){
 
 document.getElementById("blocks").innerHTML = BLOCKS.map(b =>
   `<div class="block ${b.side}">
+     ${[].concat(b.v).map(k => cardHTML(P[k],"v",true)).join("")}
      ${b.w.map(k => k==="TEXT" ? textCardHTML() : cardHTML(P[k],"w",false)).join("")}
-     ${cardHTML(P[b.v],"v",true)}
    </div>`).join("");
 document.getElementById("moreGrid").innerHTML = MORE.map(p => cardHTML(p,"",false)).join("");
 
