@@ -57,6 +57,11 @@ nav ul a:hover{opacity:1}
 .collage .c4{grid-area:2/3/4/4}.collage .c5{grid-area:2/4/3/5}.collage .c6{grid-area:3/1/4/2}
 .collage .c7{grid-area:3/2/4/3}.collage .c8{grid-area:3/4/4/5}.collage .c9{grid-area:3/5/4/7}
 .hero-title{text-shadow:0 2px 30px rgba(0,0,0,.6)}
+/* Mode foto tunggal: foto penuh, judul di kiri bawah biar wajah nggak ketutup */
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%;filter:grayscale(1) contrast(1.05);animation:slowzoom 40s ease-in-out infinite alternate}
+.hero-frame.photo-mode::after{background:linear-gradient(90deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 45%,rgba(0,0,0,0) 70%),linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0) 45%)}
+.hero-frame.photo-mode .hero-title{align-items:flex-start;justify-content:flex-end;text-align:left;padding:0 clamp(24px,4vw,64px) clamp(36px,6vw,72px)}
+.hero-frame.photo-mode .hero-title h1{font-size:clamp(44px,8vw,120px)}
 .hero-title{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 20px}
 .hero-title h1{font-weight:900;font-size:clamp(48px,10vw,140px);line-height:.9;letter-spacing:-.02em;text-transform:uppercase}
 .hero-title p{margin-top:18px;font-size:clamp(14px,1.6vw,20px);font-weight:500;letter-spacing:.18em;text-transform:uppercase;opacity:.9}
@@ -155,6 +160,8 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
   .collage{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(3,1fr)}
   .collage .cell{grid-area:auto !important}
   .collage .c7,.collage .c8,.collage .c9{display:none}
+  .hero-photo{object-position:62% 25%}
+  .hero-frame.photo-mode::after{background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.1) 60%)}
 }
 @media (prefers-reduced-motion:reduce){
   .marquee-track,.hero-fallback,.collage{animation:none}
@@ -239,6 +246,10 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
    year    : tahun, opsional
    ========================================================= */
 const EMAIL = "adamnovit123@gmail.com";
+
+/* Foto tunggal di hero. Kalau diisi, hero pakai foto ini (hitam-putih otomatis).
+   Kosongkan ("") untuk balik ke collage HERO_PHOTOS di bawah. */
+const HERO_IMAGE = "assets/hero/adam-novit-hero.jpg";
 
 /* Foto buat collage hitam-putih di hero (otomatis jadi B&W, nggak perlu diedit dulu).
    Taruh foto BTS / grabstill di folder assets/hero/ lalu tambahkan path-nya di sini.
@@ -343,6 +354,11 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 /* Hero collage: 9 kotak, tiap ~3 detik satu kotak ganti foto (crossfade) */
 (function(){
   const box = document.getElementById("collage");
+  if(HERO_IMAGE){
+    box.outerHTML = `<img class="hero-photo" src="${esc(HERO_IMAGE)}" alt="Adam Novit">`;
+    document.querySelector(".hero-frame").classList.add("photo-mode");
+    return;
+  }
   const pool = HERO_PHOTOS.slice();
   if(!pool.length){ box.remove(); return; }
   const N = 9, shown = [];
