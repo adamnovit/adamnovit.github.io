@@ -177,6 +177,12 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
 .pv-frame.vert{width:auto;height:min(86vh,880px);aspect-ratio:9/16;margin:0 auto}
 .pv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pv-frame .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:20px}
+.pv-eps{display:grid;gap:var(--gap);grid-template-columns:repeat(2,1fr)}
+.pv-eps.vert{grid-template-columns:repeat(4,1fr)}
+.pv-ep .pv-frame{width:100%}
+.pv-eps.vert .pv-frame{height:auto;aspect-ratio:9/16}
+.pv-ep .lbl{margin-top:10px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.pv-ep .lbl span{color:var(--muted);font-weight:500;margin-right:8px}
 .pv-nav{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:0 var(--pad) 60px;max-width:1280px;margin:0 auto}
 .pv-nav a{display:block;padding:22px;border:1px solid #222;border-radius:var(--radius);transition:border-color .2s}
 .pv-nav a:hover{border-color:var(--accent)}
@@ -201,6 +207,8 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
   .pv-reel .r1{grid-column:1/3 !important}
   .pv-frame.vert{height:auto;width:min(100%,420px)}
   .pv-nav{grid-template-columns:1fr}
+  .pv-eps{grid-template-columns:1fr}
+  .pv-eps.vert{grid-template-columns:1fr 1fr}
   .pv-nav .next{text-align:left}
   .hero-frame.photo-mode::after{background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.1) 60%)}
 }
@@ -286,6 +294,9 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
    clips   : daftar klip highlight MP4 pendek (2–4 detik, tanpa audio) buat
              kolase di halaman project, contoh ["assets/clips/uniqlo-1.mp4", ...]
              Isi 5 klip biar kolasenya penuh. Kosong = pakai poster.
+   episodes: buat video berseri, daftar episode di halaman project, contoh
+             [{title:"Episode 1", youtube:"ID1"}, {title:"Episode 2", youtube:"ID2"}]
+             Kosong = cuma 1 video (pakai "youtube").
    ========================================================= */
 const EMAIL = "adamnovit123@gmail.com";
 
@@ -316,7 +327,12 @@ const MARQUEE = ["DOCUMENTARY","BRAND FILM","MICRO-SERIES","CREATIVE DIRECTION",
 const P = {
   uniqlo:  {title:"Everyday Heroes", client:"Uniqlo × Menjadi Manusia", role:"Director", year:"2026", youtube:"w9lOQ31_c2o", preview:"", poster:"assets/uniqlo-everyday-heroes.jpg", logline:"", clips:[]},
   jaqs:    {title:"Profile Video", client:"Jakarta Aquarium & Safari", role:"Director", year:"2026", youtube:"3iF9j6_05Vo", preview:"", poster:"assets/jakarta-aquarium-safari.jpg?v=3", logline:"", clips:[]},
-  royale:  {title:"Satu Wangi Sepanjang Matcha", client:"Royale by SoKlin", role:"Director · Micro-Series", year:"2026", youtube:"B3038yL3jss", preview:"", poster:"assets/royale-satu-wangi.jpg?v=2", logline:"", clips:[]},
+  royale:  {title:"Satu Wangi Sepanjang Matcha", client:"Royale by SoKlin", role:"Director · Micro-Series", year:"2026", youtube:"B3038yL3jss", preview:"", poster:"assets/royale-satu-wangi.jpg?v=2", logline:"", clips:[], episodes:[
+    {title:"Episode 1", youtube:"B3038yL3jss"},
+    {title:"Episode 2", youtube:""},
+    {title:"Episode 3", youtube:""},
+    {title:"Episode 4", youtube:""},
+  ]},
   baby:    {title:"Pesona Happy Dad", client:"Baby Happy", role:"Director · DVC", year:"2026", youtube:"oVO4USMP_S8", preview:"", poster:"assets/baby-happy-pesona-happy-dad.jpg", logline:"", clips:[]},
   sroja1:  {title:"Menjahit Indonesia", client:"Sroja", role:"Director · Brand Documentary", year:"2025", youtube:"ZPhirgf4kZE", preview:"", poster:"assets/sroja-menjahit-indonesia.jpg", logline:"", clips:[]},
   robby:   {title:"Robby Archive Story", client:"Taste Drive", role:"Director · DOP · Editor", year:"2025", youtube:"WL8ub6QC2tg", preview:"", poster:"assets/taste-drive-robby-archive.jpg?v=2", logline:"", clips:[]},
@@ -455,6 +471,17 @@ function openProject(key){
   const prevK = ORDER[(idx - 1 + n) % n], nextK = ORDER[(idx + 1) % n];
   const vert = isVertical(key);
   const meta = [p.client, p.year].filter(Boolean).map(esc).join(" · ");
+  const embed = (id, title) => id
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(title)}" loading="lazy"></iframe>`
+    : `<div class="msg">Segera hadir</div>`;
+  const eps = (p.episodes||[]).filter(e => e && (e.title || e.youtube));
+  const videoSection = eps.length
+    ? `<h3>Episodes · ${eps.length}</h3>
+       <div class="pv-eps${vert ? " vert" : ""}">${eps.map((e,i) => `
+         <div class="pv-ep"><div class="pv-frame">${embed(e.youtube, e.title || `Episode ${i+1}`)}</div>
+         <div class="lbl"><span>${String(i+1).padStart(2,"0")}</span>${esc(e.title || `Episode ${i+1}`)}</div></div>`).join("")}
+       </div>`
+    : null;
   const video = p.youtube
     ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.youtube)}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(p.title)}" loading="lazy"></iframe>`
     : `<div class="msg">Full video segera hadir</div>`;
@@ -471,8 +498,8 @@ function openProject(key){
       </div>
     </section>
     <section class="pv-video">
-      <h3>Full Version</h3>
-      <div class="pv-frame${vert ? " vert" : ""}">${video}</div>
+      ${videoSection || `<h3>Full Version</h3>
+      <div class="pv-frame${vert ? " vert" : ""}">${video}</div>`}
     </section>
     <div class="pv-nav">
       <a href="#/${esc(prevK)}"><div class="lbl">← Previous</div><div class="nm">${esc(P[prevK].client)} — ${esc(P[prevK].title)}</div></a>
