@@ -149,6 +149,41 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
 .lb .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:20px}
 .lb .close{position:absolute;top:18px;right:22px;font-size:13px;letter-spacing:.14em;font-weight:700;cursor:pointer;background:none;border:0;color:#fff;font-family:var(--font)}
 
+/* ---------- PROJECT PAGE ---------- */
+.pv{position:fixed;inset:0;z-index:90;background:var(--bg);overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.pv.open{display:block;animation:pvIn .45s ease}
+@keyframes pvIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.pv-bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);font-size:12px;letter-spacing:.12em;font-weight:700;background:linear-gradient(var(--bg),rgba(13,13,13,0))}
+.pv-bar button,.pv-bar a{background:none;border:0;color:var(--text);font:inherit;letter-spacing:inherit;cursor:pointer;opacity:.85}
+.pv-bar button:hover{opacity:1}
+.pv-bar .count{color:var(--muted)}
+.pv-hero{position:relative;margin:0 var(--pad);border-radius:var(--radius);overflow:hidden;height:min(86vh,860px);min-height:460px;background:#111}
+.pv-reel{position:absolute;inset:0;display:grid;gap:4px;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}
+.pv-reel .r{position:relative;overflow:hidden;background:#151515}
+.pv-reel .r video,.pv-reel .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv-reel .r1{grid-area:1/1/2/3}.pv-reel .r2{grid-area:1/3/2/4}.pv-reel .r3{grid-area:1/4/3/5}
+.pv-reel .r4{grid-area:2/1/3/2}.pv-reel .r5{grid-area:2/2/3/4}
+.pv-reel.single{display:block}
+.pv-reel.single img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:slowzoom 30s ease-in-out infinite alternate}
+.pv-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,rgba(0,0,0,.35) 40%,rgba(0,0,0,0) 65%),linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 60%)}
+.pv-head{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(24px,4vw,56px);max-width:980px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.pv-head .meta{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.75);font-weight:500}
+.pv-head h1{margin-top:12px;font-weight:900;font-size:clamp(40px,7vw,104px);line-height:.92;letter-spacing:-.02em;text-transform:uppercase}
+.pv-head .role{margin-top:16px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.pv-head .log{margin-top:14px;font-size:clamp(15px,1.4vw,19px);font-weight:300;line-height:1.45;max-width:640px;color:rgba(255,255,255,.88)}
+.pv-video{padding:clamp(40px,6vw,80px) var(--pad);max-width:1280px;margin:0 auto}
+.pv-video h3{font-weight:700;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.pv-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.pv-frame.vert{width:auto;height:min(86vh,880px);aspect-ratio:9/16;margin:0 auto}
+.pv-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pv-frame .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:20px}
+.pv-nav{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:0 var(--pad) 60px;max-width:1280px;margin:0 auto}
+.pv-nav a{display:block;padding:22px;border:1px solid #222;border-radius:var(--radius);transition:border-color .2s}
+.pv-nav a:hover{border-color:var(--accent)}
+.pv-nav .lbl{font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+.pv-nav .nm{margin-top:8px;font-weight:700;font-size:clamp(16px,1.6vw,22px)}
+.pv-nav .next{text-align:right}
+
 /* ---------- MOBILE ---------- */
 @media (max-width:760px){
   nav ul{gap:14px}
@@ -161,6 +196,12 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
   .collage .cell{grid-area:auto !important}
   .collage .c7,.collage .c8,.collage .c9{display:none}
   .hero-photo{object-position:62% 25%}
+  .pv-reel{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}
+  .pv-reel .r{grid-area:auto !important}
+  .pv-reel .r1{grid-column:1/3 !important}
+  .pv-frame.vert{height:auto;width:min(100%,420px)}
+  .pv-nav{grid-template-columns:1fr}
+  .pv-nav .next{text-align:left}
   .hero-frame.photo-mode::after{background:linear-gradient(to top,rgba(0,0,0,.8),rgba(0,0,0,.1) 60%)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -229,11 +270,8 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
   </footer>
 </section>
 
-<!-- ================= LIGHTBOX ================= -->
-<div class="lb" id="lb" role="dialog" aria-modal="true">
-  <button class="close" id="lbClose">CLOSE ✕</button>
-  <div class="frame" id="lbFrame"></div>
-</div>
+<!-- ================= HALAMAN PROJECT ================= -->
+<div class="pv" id="pv" role="dialog" aria-modal="true"></div>
 
 <script>
 /* =========================================================
@@ -244,6 +282,10 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
    preview : file MP4 pendek 5–10 detik buat hover (tanpa audio), opsional
    poster  : gambar thumbnail (JPG/WebP), opsional
    year    : tahun, opsional
+   logline : 1–2 kalimat tentang project, tampil di halaman project
+   clips   : daftar klip highlight MP4 pendek (2–4 detik, tanpa audio) buat
+             kolase di halaman project, contoh ["assets/clips/uniqlo-1.mp4", ...]
+             Isi 5 klip biar kolasenya penuh. Kosong = pakai poster.
    ========================================================= */
 const EMAIL = "adamnovit123@gmail.com";
 
@@ -272,18 +314,18 @@ const HERO_PHOTOS = [
 const MARQUEE = ["DOCUMENTARY","BRAND FILM","MICRO-SERIES","CREATIVE DIRECTION","AI PRODUCTION","EVENT FILM"];
 
 const P = {
-  uniqlo:  {title:"Everyday Heroes", client:"Uniqlo × Menjadi Manusia", role:"Director", year:"2026", youtube:"w9lOQ31_c2o", preview:"", poster:"assets/uniqlo-everyday-heroes.jpg"},
-  jaqs:    {title:"Profile Video", client:"Jakarta Aquarium & Safari", role:"Director", year:"2026", youtube:"3iF9j6_05Vo", preview:"", poster:"assets/jakarta-aquarium-safari.jpg?v=3"},
-  royale:  {title:"Satu Wangi Sepanjang Matcha", client:"Royale by SoKlin", role:"Director · Micro-Series", year:"2026", youtube:"B3038yL3jss", preview:"", poster:"assets/royale-satu-wangi.jpg?v=2"},
-  baby:    {title:"Pesona Happy Dad", client:"Baby Happy", role:"Director · DVC", year:"2026", youtube:"oVO4USMP_S8", preview:"", poster:"assets/baby-happy-pesona-happy-dad.jpg"},
-  sroja1:  {title:"Menjahit Indonesia", client:"Sroja", role:"Director · Brand Documentary", year:"2025", youtube:"ZPhirgf4kZE", preview:"", poster:"assets/sroja-menjahit-indonesia.jpg"},
-  robby:   {title:"Robby Archive Story", client:"Taste Drive", role:"Director · DOP · Editor", year:"2025", youtube:"WL8ub6QC2tg", preview:"", poster:"assets/taste-drive-robby-archive.jpg?v=2"},
-  bpdlh:   {title:"Layanan Dana Masyarakat", client:"BPDLH", role:"Director · Documentary", year:"", youtube:"b-Ne5_-b7EE", preview:"", poster:"assets/bpdlh-layanan-dana-masyarakat.jpg", player:"vertical"},
-  sroja2:  {title:"Scarf dan Identitas", client:"Sroja", role:"Director · Brand Documentary", year:"", youtube:"", preview:"", poster:"assets/sroja-scarf-identitas.jpg"},
-  jamu:    {title:"Jejamuan", client:"The Wonderful of Jamu", role:"Director", year:"", youtube:"", preview:"", poster:""},
-  openlot: {title:"Open Lot 2", client:"Taste Drive", role:"Creative Director · Event Film", year:"", youtube:"", preview:"", poster:""},
-  ciao:    {title:"Brand Content", client:"Ciao Gio Pizzeria", role:"Director · Creative Director", year:"2025", youtube:"hst1NTXrMDw", preview:"", poster:"assets/ciao-gio-pizzeria.jpg"},
-  ara:     {title:"Ara & Bung", client:"AI Animated Proof of Concept", role:"Director", year:"", youtube:"", preview:"", poster:""},
+  uniqlo:  {title:"Everyday Heroes", client:"Uniqlo × Menjadi Manusia", role:"Director", year:"2026", youtube:"w9lOQ31_c2o", preview:"", poster:"assets/uniqlo-everyday-heroes.jpg", logline:"", clips:[]},
+  jaqs:    {title:"Profile Video", client:"Jakarta Aquarium & Safari", role:"Director", year:"2026", youtube:"3iF9j6_05Vo", preview:"", poster:"assets/jakarta-aquarium-safari.jpg?v=3", logline:"", clips:[]},
+  royale:  {title:"Satu Wangi Sepanjang Matcha", client:"Royale by SoKlin", role:"Director · Micro-Series", year:"2026", youtube:"B3038yL3jss", preview:"", poster:"assets/royale-satu-wangi.jpg?v=2", logline:"", clips:[]},
+  baby:    {title:"Pesona Happy Dad", client:"Baby Happy", role:"Director · DVC", year:"2026", youtube:"oVO4USMP_S8", preview:"", poster:"assets/baby-happy-pesona-happy-dad.jpg", logline:"", clips:[]},
+  sroja1:  {title:"Menjahit Indonesia", client:"Sroja", role:"Director · Brand Documentary", year:"2025", youtube:"ZPhirgf4kZE", preview:"", poster:"assets/sroja-menjahit-indonesia.jpg", logline:"", clips:[]},
+  robby:   {title:"Robby Archive Story", client:"Taste Drive", role:"Director · DOP · Editor", year:"2025", youtube:"WL8ub6QC2tg", preview:"", poster:"assets/taste-drive-robby-archive.jpg?v=2", logline:"", clips:[]},
+  bpdlh:   {title:"Layanan Dana Masyarakat", client:"BPDLH", role:"Director · Documentary", year:"", youtube:"b-Ne5_-b7EE", preview:"", poster:"assets/bpdlh-layanan-dana-masyarakat.jpg", player:"vertical", logline:"", clips:[]},
+  sroja2:  {title:"Scarf dan Identitas", client:"Sroja", role:"Director · Brand Documentary", year:"", youtube:"", preview:"", poster:"assets/sroja-scarf-identitas.jpg", logline:"", clips:[]},
+  jamu:    {title:"Jejamuan", client:"The Wonderful of Jamu", role:"Director", year:"", youtube:"", preview:"", poster:"", logline:"", clips:[]},
+  openlot: {title:"Open Lot 2", client:"Taste Drive", role:"Creative Director · Event Film", year:"", youtube:"", preview:"", poster:"", logline:"", clips:[]},
+  ciao:    {title:"Brand Content", client:"Ciao Gio Pizzeria", role:"Director · Creative Director", year:"2025", youtube:"hst1NTXrMDw", preview:"", poster:"assets/ciao-gio-pizzeria.jpg", logline:"", clips:[]},
+  ara:     {title:"Ara & Bung", client:"AI Animated Proof of Concept", role:"Director", year:"", youtube:"", preview:"", poster:"", logline:"", clips:[]},
 };
 
 /* Susunan bento: side "right" = video vertikal di kanan, "left" = di kiri.
@@ -298,11 +340,12 @@ const BLOCKS = [
 
 const TEXT_CARD = {headline:"Let's make something that matters.", cta:"Let's talk →"};
 
-const MORE = [
-  {title:"Loyal Yaris", client:"Taste Drive", role:"Editor · Camera", year:"2024", youtube:"jboutdRtkvE", preview:"", poster:"assets/taste-drive-loyal-yaris.jpg"},
-  {title:"Weightless in Motion", client:"Taste Drive — Morgan Story", role:"Editor · Camera", year:"2024", youtube:"tGzWhVbJ6YA", preview:"", poster:"assets/taste-drive-morgan-story.jpg"},
-  {title:"Muklay", client:"Taste Drive", role:"Editor · DOP", year:"2025", youtube:"rgRb0pLYqe8", preview:"", poster:"assets/taste-drive-muklay.jpg"},
-];
+Object.assign(P, {
+  yaris:   {title:"Loyal Yaris", client:"Taste Drive", role:"Editor · Camera", year:"2024", youtube:"jboutdRtkvE", preview:"", poster:"assets/taste-drive-loyal-yaris.jpg", logline:"", clips:[]},
+  morgan:  {title:"Weightless in Motion", client:"Taste Drive — Morgan Story", role:"Editor · Camera", year:"2024", youtube:"tGzWhVbJ6YA", preview:"", poster:"assets/taste-drive-morgan-story.jpg", logline:"", clips:[]},
+  muklay:  {title:"Muklay", client:"Taste Drive", role:"Editor · DOP", year:"2025", youtube:"rgRb0pLYqe8", preview:"", poster:"assets/taste-drive-muklay.jpg", logline:"", clips:[]},
+});
+const MORE = ["yaris","morgan","muklay"];
 
 /* =========================================================
    (Bagian di bawah ini nggak perlu diubah)
@@ -314,7 +357,8 @@ const PH_TONES = [
 let toneIdx = 0;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function cardHTML(p, cls, vertical){
+function cardHTML(key, cls, vertical){
+  const p = P[key];
   const t = PH_TONES[toneIdx++ % PH_TONES.length];
   /* Kalau poster kosong tapi ada ID YouTube, pakai thumbnail YouTube otomatis */
   const yt = p.youtube ? encodeURIComponent(p.youtube) : "";
@@ -326,7 +370,7 @@ function cardHTML(p, cls, vertical){
     : `<div class="ph" style="background:radial-gradient(ellipse at 30% 30%,${t[0]},${t[1]})">${vertical?"9:16":"16:9"} · placeholder</div>`;
   const prev = p.preview ? `<video muted loop playsinline preload="none" src="${esc(p.preview)}"></video>` : "";
   const meta = [p.client, p.year].filter(Boolean).map(esc).join(" · ");
-  return `<div class="card ${cls}" data-yt="${esc(p.youtube||"")}" data-vert="${(vertical || p.player==="vertical")?1:0}" tabindex="0" aria-label="${esc(p.client)} — ${esc(p.title)}">
+  return `<div class="card ${cls}" data-key="${esc(key)}" tabindex="0" role="link" aria-label="${esc(p.client)} — ${esc(p.title)}">
     <div class="media">${media}${prev}</div>
     <span class="play"></span>
     <div class="info"><div class="t">${esc(p.title)}</div><div class="c">${meta}</div><div class="r">${esc(p.role)}</div></div>
@@ -339,10 +383,10 @@ function textCardHTML(){
 const usesText = BLOCKS.some(b => b.w.includes("TEXT"));
 document.getElementById("blocks").innerHTML = BLOCKS.map(b =>
   `<div class="block ${b.side}">
-     ${[].concat(b.v).map(k => cardHTML(P[k],"v",true)).join("")}
-     ${b.w.map(k => k==="TEXT" ? textCardHTML() : cardHTML(P[k],"w",false)).join("")}
+     ${[].concat(b.v).map(k => cardHTML(k,"v",true)).join("")}
+     ${b.w.map(k => k==="TEXT" ? textCardHTML() : cardHTML(k,"w",false)).join("")}
    </div>`).join("") + (usesText ? "" : `<div class="card textcard wide">${textCardHTML().replace(/^<div class="card w textcard">|<\/div>$/g,"")}</div>`);
-document.getElementById("moreGrid").innerHTML = MORE.map(p => cardHTML(p,"",false)).join("");
+document.getElementById("moreGrid").innerHTML = MORE.map(k => cardHTML(k,"",false)).join("");
 
 const mq = MARQUEE.map(m=>`<span>${esc(m)}</span>`).join("");
 document.getElementById("marquee").innerHTML = mq + mq + mq + mq;
@@ -380,34 +424,86 @@ document.getElementById("yr").textContent = new Date().getFullYear();
 })();
 
 /* Hover preview */
-document.querySelectorAll(".card[data-yt]").forEach(card => {
+document.querySelectorAll(".card[data-key]").forEach(card => {
   const v = card.querySelector(".media video");
   if(!v) return;
   card.addEventListener("mouseenter", () => { v.play().then(()=>card.classList.add("playing")).catch(()=>{}); });
   card.addEventListener("mouseleave", () => { v.pause(); card.classList.remove("playing"); });
 });
 
-/* Lightbox YouTube */
-const lb = document.getElementById("lb"), frame = document.getElementById("lbFrame");
-function openLB(card){
-  const id = card.dataset.yt, vert = card.dataset.vert === "1";
-  frame.classList.toggle("vert", vert);
-  frame.innerHTML = id
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Video"></iframe>`
-    : `<div class="msg">Video belum dipasang<br>— isi ID YouTube di bagian config —</div>`;
-  lb.classList.add("open"); document.body.style.overflow = "hidden";
+/* Halaman project: #/key  (contoh adamnovit.github.io/#/uniqlo) */
+const ORDER = [...BLOCKS.flatMap(b => b.side === "right" ? [...b.w, ...[].concat(b.v)] : [...[].concat(b.v), ...b.w]).filter(k => k !== "TEXT"), ...MORE];
+const pv = document.getElementById("pv");
+let lastScroll = 0;
+function isVertical(k){ return BLOCKS.some(b => [].concat(b.v).includes(k)) || P[k].player === "vertical"; }
+function reelHTML(p){
+  const clips = (p.clips||[]).filter(Boolean);
+  if(!clips.length){
+    return p.poster ? `<div class="pv-reel single"><img src="${esc(p.poster)}" alt=""></div>` : `<div class="pv-reel single"></div>`;
+  }
+  const cells = [];
+  for(let i=0;i<5;i++){
+    const src = clips[i % clips.length];
+    const isImg = /\.(jpe?g|png|webp|gif)(\?|$)/i.test(src);
+    cells.push(`<div class="r r${i+1}">${isImg ? `<img src="${esc(src)}" alt="">` : `<video src="${esc(src)}" autoplay muted loop playsinline preload="auto"></video>`}</div>`);
+  }
+  return `<div class="pv-reel">${cells.join("")}</div>`;
 }
-function closeLB(){ lb.classList.remove("open"); frame.innerHTML = ""; document.body.style.overflow = ""; }
+function openProject(key){
+  const p = P[key]; if(!p) return closeProject();
+  const idx = ORDER.indexOf(key), n = ORDER.length;
+  const prevK = ORDER[(idx - 1 + n) % n], nextK = ORDER[(idx + 1) % n];
+  const vert = isVertical(key);
+  const meta = [p.client, p.year].filter(Boolean).map(esc).join(" · ");
+  const video = p.youtube
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.youtube)}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(p.title)}" loading="lazy"></iframe>`
+    : `<div class="msg">Full video segera hadir</div>`;
+  if(!pv.classList.contains("open")) lastScroll = window.scrollY;
+  pv.innerHTML = `
+    <div class="pv-bar"><button type="button" id="pvBack">← BACK TO WORK</button><span class="count">${String(idx+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}</span></div>
+    <section class="pv-hero">
+      ${reelHTML(p)}
+      <div class="pv-head">
+        <div class="meta">${meta}</div>
+        <h1>${esc(p.title)}</h1>
+        <div class="role">${esc(p.role)}</div>
+        ${p.logline ? `<p class="log">${esc(p.logline)}</p>` : ""}
+      </div>
+    </section>
+    <section class="pv-video">
+      <h3>Full Version</h3>
+      <div class="pv-frame${vert ? " vert" : ""}">${video}</div>
+    </section>
+    <div class="pv-nav">
+      <a href="#/${esc(prevK)}"><div class="lbl">← Previous</div><div class="nm">${esc(P[prevK].client)} — ${esc(P[prevK].title)}</div></a>
+      <a class="next" href="#/${esc(nextK)}"><div class="lbl">Next →</div><div class="nm">${esc(P[nextK].client)} — ${esc(P[nextK].title)}</div></a>
+    </div>`;
+  pv.classList.add("open"); pv.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  document.title = `${p.title} — Adam Novit`;
+  document.getElementById("pvBack").addEventListener("click", () => { location.hash = "work"; });
+}
+function closeProject(){
+  if(!pv.classList.contains("open")) return;
+  pv.classList.remove("open"); pv.innerHTML = "";
+  document.body.style.overflow = "";
+  document.title = "Adam Novit — Director · Cinematic Storyteller";
+  if(location.hash === "#work") window.scrollTo(0, lastScroll);
+}
+function route(){
+  const m = location.hash.match(/^#\/(.+)$/);
+  if(m) openProject(decodeURIComponent(m[1])); else closeProject();
+}
+window.addEventListener("hashchange", route);
 document.addEventListener("click", e => {
-  const card = e.target.closest(".card[data-yt]");
-  if(card) openLB(card);
+  const card = e.target.closest(".card[data-key]");
+  if(card) location.hash = "/" + card.dataset.key;
 });
 document.addEventListener("keydown", e => {
-  if(e.key === "Escape") closeLB();
-  if(e.key === "Enter" && document.activeElement.matches(".card[data-yt]")) openLB(document.activeElement);
+  if(e.key === "Escape" && pv.classList.contains("open")) location.hash = "work";
+  if(e.key === "Enter" && document.activeElement.matches(".card[data-key]")) location.hash = "/" + document.activeElement.dataset.key;
 });
-document.getElementById("lbClose").addEventListener("click", closeLB);
-lb.addEventListener("click", e => { if(e.target === lb) closeLB(); });
+route();
 </script>
 </body>
 </html>
