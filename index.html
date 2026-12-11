@@ -285,8 +285,8 @@ footer{border-top:1px solid #222;margin-top:80px;padding-top:20px;display:flex;j
 /* =========================================================
    EDIT KONTEN DI SINI
    ---------------------------------------------------------
-   youtube : ID video YouTube (bagian setelah "v=" atau setelah "/shorts/")
-             contoh https://youtu.be/AbC123xyz  ->  "AbC123xyz"
+   youtube : link video. Boleh ID YouTube ("AbC123xyz"), link YouTube lengkap,
+             atau link Google Drive (file harus di-share "Anyone with the link").
    preview : file MP4 pendek 5–10 detik buat hover (tanpa audio), opsional
    poster  : gambar thumbnail (JPG/WebP), opsional
    year    : tahun, opsional
@@ -377,7 +377,8 @@ function cardHTML(key, cls, vertical){
   const p = P[key];
   const t = PH_TONES[toneIdx++ % PH_TONES.length];
   /* Kalau poster kosong tapi ada ID YouTube, pakai thumbnail YouTube otomatis */
-  const yt = p.youtube ? encodeURIComponent(p.youtube) : "";
+  const ytm = String(p.youtube||"").match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{6,})/);
+  const yt = ytm ? ytm[1] : (/^[\w-]{6,}$/.test(p.youtube||"") ? p.youtube : "");
   const ytThumb = yt ? (vertical ? `https://i.ytimg.com/vi/${yt}/oardefault.jpg` : `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`) : "";
   const ytFallback = yt ? `https://i.ytimg.com/vi/${yt}/hqdefault.jpg` : "";
   const src = p.poster || ytThumb;
@@ -451,6 +452,16 @@ document.querySelectorAll(".card[data-key]").forEach(card => {
 const ORDER = [...BLOCKS.flatMap(b => b.side === "right" ? [...b.w, ...[].concat(b.v)] : [...[].concat(b.v), ...b.w]).filter(k => k !== "TEXT"), ...MORE];
 const pv = document.getElementById("pv");
 let lastScroll = 0;
+/* Terima ID YouTube, link YouTube (watch / youtu.be / shorts), atau link Google Drive */
+function videoURL(v){
+  if(!v) return "";
+  v = String(v).trim();
+  const drive = v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]+)/);
+  if(drive) return `https://drive.google.com/file/d/${drive[1]}/preview`;
+  const yt = v.match(/(?:youtu\.be\/|[?&]v=|\/shorts\/|\/embed\/)([\w-]{6,})/);
+  const id = yt ? yt[1] : (/^[\w-]{6,}$/.test(v) ? v : "");
+  return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1` : "";
+}
 function isVertical(k){ return BLOCKS.some(b => [].concat(b.v).includes(k)) || P[k].player === "vertical"; }
 function reelHTML(p){
   const clips = (p.clips||[]).filter(Boolean);
@@ -471,9 +482,12 @@ function openProject(key){
   const prevK = ORDER[(idx - 1 + n) % n], nextK = ORDER[(idx + 1) % n];
   const vert = isVertical(key);
   const meta = [p.client, p.year].filter(Boolean).map(esc).join(" · ");
-  const embed = (id, title) => id
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(title)}" loading="lazy"></iframe>`
-    : `<div class="msg">Segera hadir</div>`;
+  const embed = (src, title) => {
+    const url = videoURL(src);
+    return url
+      ? `<iframe src="${esc(url)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(title)}" loading="lazy"></iframe>`
+      : `<div class="msg">Segera hadir</div>`;
+  };
   const eps = (p.episodes||[]).filter(e => e && (e.title || e.youtube));
   const videoSection = eps.length
     ? `<h3>Episodes · ${eps.length}</h3>
@@ -482,9 +496,7 @@ function openProject(key){
          <div class="lbl"><span>${String(i+1).padStart(2,"0")}</span>${esc(e.title || `Episode ${i+1}`)}</div></div>`).join("")}
        </div>`
     : null;
-  const video = p.youtube
-    ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(p.youtube)}?rel=0&modestbranding=1&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(p.title)}" loading="lazy"></iframe>`
-    : `<div class="msg">Full video segera hadir</div>`;
+  const video = videoURL(p.youtube) ? embed(p.youtube, p.title) : `<div class="msg">Full video segera hadir</div>`;
   if(!pv.classList.contains("open")) lastScroll = window.scrollY;
   pv.innerHTML = `
     <div class="pv-bar"><button type="button" id="pvBack">← BACK TO WORK</button><span class="count">${String(idx+1).padStart(2,"0")} / ${String(n).padStart(2,"0")}</span></div>
